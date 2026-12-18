@@ -6,18 +6,18 @@
       "success": 5,
       "total": 5,
       "error_rate": 0.0,
-      "first_event_p50": 1.26,
-      "first_event_p95": 1.3,
-      "first_token_p50": 4.79,
-      "first_token_p95": 5.45,
-      "total_p50": 5.46,
-      "total_p95": 5.67,
+      "first_event_p50": 1.23,
+      "first_event_p95": 1.27,
+      "first_token_p50": 3.16,
+      "first_token_p95": 3.16,
+      "total_p50": 3.74,
+      "total_p95": 3.74,
       "errors": [],
       "details": [
         {
           "status": 200,
-          "first_event": 1.297,
-          "first_token": 4.789,
+          "first_event": 1.212,
+          "first_token": 3.158,
           "events": [
             "meta",
             "route",
@@ -32,14 +32,14 @@
             "token",
             "token"
           ],
-          "total": 5.144,
+          "total": 3.741,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.238,
-          "first_token": 5.451,
+          "first_event": 1.269,
+          "first_token": 3.102,
           "events": [
             "meta",
             "route",
@@ -54,14 +54,14 @@
             "token",
             "token"
           ],
-          "total": 5.668,
+          "total": 3.733,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.276,
-          "first_token": 4.787,
+          "first_event": 1.248,
+          "first_token": 3.157,
           "events": [
             "meta",
             "route",
@@ -76,14 +76,14 @@
             "token",
             "token"
           ],
-          "total": 5.648,
+          "total": 3.743,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.22,
-          "first_token": 4.498,
+          "first_event": 1.228,
+          "first_token": 3.157,
           "events": [
             "meta",
             "route",
@@ -98,14 +98,14 @@
             "token",
             "token"
           ],
-          "total": 5.459,
+          "total": 3.737,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.258,
-          "first_token": 4.787,
+          "first_event": 1.19,
+          "first_token": 2.738,
           "events": [
             "meta",
             "route",
@@ -120,7 +120,7 @@
             "token",
             "token"
           ],
-          "total": 5.286,
+          "total": 3.271,
           "done": true,
           "error": null
         }
@@ -133,16 +133,16 @@
       "error_rate": 0.0,
       "first_event_p50": 1.65,
       "first_event_p95": 1.74,
-      "first_token_p50": 4.08,
-      "first_token_p95": 21.34,
-      "total_p50": 4.9,
-      "total_p95": 21.92,
+      "first_token_p50": 4.32,
+      "first_token_p95": 4.56,
+      "total_p50": 4.8,
+      "total_p95": 4.88,
       "errors": [],
       "details": [
         {
           "status": 200,
-          "first_event": 1.672,
-          "first_token": 4.058,
+          "first_event": 1.742,
+          "first_token": 4.319,
           "events": [
             "meta",
             "route",
@@ -157,14 +157,14 @@
             "token",
             "token"
           ],
-          "total": 4.811,
+          "total": 4.879,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.728,
-          "first_token": 20.862,
+          "first_event": 1.599,
+          "first_token": 4.319,
           "events": [
             "meta",
             "route",
@@ -179,14 +179,14 @@
             "token",
             "token"
           ],
-          "total": 21.275,
+          "total": 4.866,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.617,
-          "first_token": 4.076,
+          "first_event": 1.689,
+          "first_token": 4.319,
           "events": [
             "meta",
             "route",
@@ -201,14 +201,14 @@
             "token",
             "token"
           ],
-          "total": 4.903,
+          "total": 4.872,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.743,
-          "first_token": 21.343,
+          "first_event": 1.671,
+          "first_token": 4.556,
           "events": [
             "meta",
             "route",
@@ -223,14 +223,14 @@
             "token",
             "token"
           ],
-          "total": 21.922,
+          "total": 4.876,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.634,
-          "first_token": 4.058,
+          "first_event": 1.615,
+          "first_token": 3.703,
           "events": [
             "meta",
             "route",
@@ -245,14 +245,14 @@
             "token",
             "token"
           ],
-          "total": 4.808,
+          "total": 4.385,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.648,
-          "first_token": 4.644,
+          "first_event": 1.725,
+          "first_token": 4.318,
           "events": [
             "meta",
             "route",
@@ -267,14 +267,14 @@
             "token",
             "token"
           ],
-          "total": 4.984,
+          "total": 4.869,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.593,
-          "first_token": 3.751,
+          "first_event": 1.707,
+          "first_token": 3.973,
           "events": [
             "meta",
             "route",
@@ -289,14 +289,14 @@
             "token",
             "token"
           ],
-          "total": 4.33,
+          "total": 4.347,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.705,
-          "first_token": 20.858,
+          "first_event": 1.652,
+          "first_token": 4.318,
           "events": [
             "meta",
             "route",
@@ -311,14 +311,14 @@
             "token",
             "token"
           ],
-          "total": 21.267,
+          "total": 4.686,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.688,
-          "first_token": 21.338,
+          "first_event": 1.633,
+          "first_token": 4.319,
           "events": [
             "meta",
             "route",
@@ -333,14 +333,14 @@
             "token",
             "token"
           ],
-          "total": 21.913,
+          "total": 4.353,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 1.573,
-          "first_token": 3.737,
+          "first_event": 1.578,
+          "first_token": 4.318,
           "events": [
             "meta",
             "route",
@@ -355,7 +355,7 @@
             "token",
             "token"
           ],
-          "total": 4.521,
+          "total": 4.8,
           "done": true,
           "error": null
         }
@@ -366,18 +366,18 @@
       "success": 20,
       "total": 20,
       "error_rate": 0.0,
-      "first_event_p50": 2.51,
-      "first_event_p95": 2.65,
-      "first_token_p50": 9.28,
-      "first_token_p95": 12.39,
-      "total_p50": 10.73,
-      "total_p95": 13.64,
+      "first_event_p50": 2.54,
+      "first_event_p95": 2.72,
+      "first_token_p50": 5.54,
+      "first_token_p95": 6.3,
+      "total_p50": 6.57,
+      "total_p95": 6.77,
       "errors": [],
       "details": [
         {
           "status": 200,
-          "first_event": 2.674,
-          "first_token": 11.01,
+          "first_event": 2.403,
+          "first_token": 5.906,
           "events": [
             "meta",
             "route",
@@ -392,14 +392,14 @@
             "token",
             "token"
           ],
-          "total": 12.315,
+          "total": 6.76,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.566,
-          "first_token": 9.583,
+          "first_event": 2.683,
+          "first_token": 5.541,
           "events": [
             "meta",
             "route",
@@ -414,14 +414,14 @@
             "token",
             "token"
           ],
-          "total": 10.734,
+          "total": 6.646,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.507,
-          "first_token": 7.143,
+          "first_event": 2.459,
+          "first_token": 4.57,
           "events": [
             "meta",
             "route",
@@ -436,14 +436,14 @@
             "token",
             "token"
           ],
-          "total": 8.582,
+          "total": 4.893,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.401,
-          "first_token": 6.762,
+          "first_event": 2.57,
+          "first_token": 4.85,
           "events": [
             "meta",
             "route",
@@ -458,14 +458,14 @@
             "token",
             "token"
           ],
-          "total": 8.585,
+          "total": 5.264,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.154,
-          "first_token": 5.891,
+          "first_event": 2.743,
+          "first_token": 5.541,
           "events": [
             "meta",
             "route",
@@ -480,14 +480,14 @@
             "token",
             "token"
           ],
-          "total": 6.117,
+          "total": 6.329,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.432,
-          "first_token": 11.01,
+          "first_event": 2.701,
+          "first_token": 5.448,
           "events": [
             "meta",
             "route",
@@ -502,14 +502,14 @@
             "token",
             "token"
           ],
-          "total": 12.463,
+          "total": 5.571,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.293,
-          "first_token": 6.607,
+          "first_event": 2.373,
+          "first_token": 6.296,
           "events": [
             "meta",
             "route",
@@ -524,14 +524,14 @@
             "token",
             "token"
           ],
-          "total": 7.595,
+          "total": 6.774,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.62,
-          "first_token": 13.032,
+          "first_event": 2.307,
+          "first_token": 6.292,
           "events": [
             "meta",
             "route",
@@ -546,14 +546,14 @@
             "token",
             "token"
           ],
-          "total": 13.652,
+          "total": 6.76,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.602,
-          "first_token": 12.391,
+          "first_event": 1.781,
+          "first_token": 6.742,
           "events": [
             "meta",
             "route",
@@ -568,14 +568,14 @@
             "token",
             "token"
           ],
-          "total": 13.645,
+          "total": 6.925,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.526,
-          "first_token": 8.575,
+          "first_event": 2.619,
+          "first_token": 6.291,
           "events": [
             "meta",
             "route",
@@ -590,14 +590,80 @@
             "token",
             "token"
           ],
-          "total": 9.185,
+          "total": 6.763,
+          "done": true,
+          "error": null
+        },
+        {
+          "status": 200,
+          "first_event": 2.426,
+          "first_token": 5.899,
+          "events": [
+            "meta",
+            "route",
+            "tool_start",
+            "tool_end",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token"
+          ],
+          "total": 6.568,
+          "done": true,
+          "error": null
+        },
+        {
+          "status": 200,
+          "first_event": 2.336,
+          "first_token": 4.564,
+          "events": [
+            "meta",
+            "route",
+            "tool_start",
+            "tool_end",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token"
+          ],
+          "total": 4.874,
+          "done": true,
+          "error": null
+        },
+        {
+          "status": 200,
+          "first_event": 2.638,
+          "first_token": 5.116,
+          "events": [
+            "meta",
+            "route",
+            "tool_start",
+            "tool_end",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token"
+          ],
+          "total": 5.915,
           "done": true,
           "error": null
         },
         {
           "status": 200,
           "first_event": 2.482,
-          "first_token": 7.583,
+          "first_token": 5.116,
           "events": [
             "meta",
             "route",
@@ -612,14 +678,14 @@
             "token",
             "token"
           ],
-          "total": 8.995,
+          "total": 5.912,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.583,
-          "first_token": 10.754,
+          "first_event": 2.537,
+          "first_token": 4.312,
           "events": [
             "meta",
             "route",
@@ -634,14 +700,14 @@
             "token",
             "token"
           ],
-          "total": 12.27,
+          "total": 4.885,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.245,
-          "first_token": 9.078,
+          "first_event": 2.269,
+          "first_token": 5.847,
           "events": [
             "meta",
             "route",
@@ -656,14 +722,14 @@
             "token",
             "token"
           ],
-          "total": 10.175,
+          "total": 6.646,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.457,
-          "first_token": 7.949,
+          "first_event": 2.51,
+          "first_token": 5.847,
           "events": [
             "meta",
             "route",
@@ -678,14 +744,14 @@
             "token",
             "token"
           ],
-          "total": 8.999,
+          "total": 6.643,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.203,
-          "first_token": 6.106,
+          "first_event": 2.716,
+          "first_token": 5.115,
           "events": [
             "meta",
             "route",
@@ -700,14 +766,14 @@
             "token",
             "token"
           ],
-          "total": 7.309,
+          "total": 5.562,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.655,
-          "first_token": 11.009,
+          "first_event": 2.659,
+          "first_token": 6.29,
           "events": [
             "meta",
             "route",
@@ -722,14 +788,14 @@
             "token",
             "token"
           ],
-          "total": 12.172,
+          "total": 6.766,
           "done": true,
           "error": null
         },
         {
           "status": 200,
-          "first_event": 2.637,
-          "first_token": 12.263,
+          "first_event": 2.587,
+          "first_token": 4.854,
           "events": [
             "meta",
             "route",
@@ -744,78 +810,12 @@
             "token",
             "token"
           ],
-          "total": 13.07,
-          "done": true,
-          "error": null
-        },
-        {
-          "status": 200,
-          "first_event": 2.371,
-          "first_token": 6.137,
-          "events": [
-            "meta",
-            "route",
-            "tool_start",
-            "tool_end",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token"
-          ],
-          "total": 7.429,
-          "done": true,
-          "error": null
-        },
-        {
-          "status": 200,
-          "first_event": 2.545,
-          "first_token": 9.281,
-          "events": [
-            "meta",
-            "route",
-            "tool_start",
-            "tool_end",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token"
-          ],
-          "total": 10.734,
-          "done": true,
-          "error": null
-        },
-        {
-          "status": 200,
-          "first_event": 2.331,
-          "first_token": 9.581,
-          "events": [
-            "meta",
-            "route",
-            "tool_start",
-            "tool_end",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token",
-            "token"
-          ],
-          "total": 10.729,
+          "total": 5.559,
           "done": true,
           "error": null
         }
       ]
     }
   ],
-  "elapsed_seconds": 75.6
+  "elapsed_seconds": 51.0
 }

@@ -9,368 +9,368 @@
     "hit1": 0.85,
     "hit5": 1.0,
     "mrr": 0.919,
-    "avg_latency_ms": 219
+    "avg_latency_ms": 230
   },
   "details": [
     {
       "question": "系安全带有什么用",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 1983
+      "latency_ms": 2155
     },
     {
       "question": "儿童安全座椅要坐到几岁",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 146
+      "latency_ms": 173
     },
     {
       "question": "痛风的人尿酸要控制到多少",
       "baseline_rank": 4,
       "hybrid_rank": 2,
-      "latency_ms": 169
+      "latency_ms": 225
     },
     {
       "question": "糖尿病前期怎么避免变成糖尿病",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 212
+      "latency_ms": 165
     },
     {
       "question": "不缺维生素D要不要补",
       "baseline_rank": 3,
       "hybrid_rank": 1,
-      "latency_ms": 257
+      "latency_ms": 165
     },
     {
       "question": "租房押金被房东扣了怎么办",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 207
+      "latency_ms": 232
     },
     {
       "question": "被裁员补偿怎么算",
       "baseline_rank": null,
       "hybrid_rank": 2,
-      "latency_ms": 218
+      "latency_ms": 171
     },
     {
       "question": "心慌心跳乱要做什么检查",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 213
+      "latency_ms": 200
     },
     {
       "question": "高血压要不要一直吃药",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 138
+      "latency_ms": 171
     },
     {
       "question": "发烧到什么程度要去医院",
       "baseline_rank": 3,
       "hybrid_rank": 1,
-      "latency_ms": 167
+      "latency_ms": 190
     },
     {
       "question": "食品过了保质期还能吃吗",
       "baseline_rank": 1,
       "hybrid_rank": 2,
-      "latency_ms": 211
+      "latency_ms": 244
     },
     {
       "question": "闻到燃气味先做什么",
       "baseline_rank": 1,
       "hybrid_rank": 3,
-      "latency_ms": 150
+      "latency_ms": 204
     },
     {
       "question": "厨房应该备哪些消防装备",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 177
+      "latency_ms": 211
     },
     {
       "question": "被狗咬伤要打什么针",
       "baseline_rank": 2,
       "hybrid_rank": 3,
-      "latency_ms": 152
+      "latency_ms": 181
     },
     {
       "question": "手机丢了第一步做什么",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 217
+      "latency_ms": 160
     },
     {
       "question": "身份证丢了怎么办",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 179
+      "latency_ms": 177
     },
     {
       "question": "信用卡和网贷还不上怎么办",
       "baseline_rank": 4,
       "hybrid_rank": 1,
-      "latency_ms": 173
+      "latency_ms": 185
     },
     {
       "question": "买房定金能退吗",
       "baseline_rank": 5,
       "hybrid_rank": 1,
-      "latency_ms": 226
+      "latency_ms": 165
     },
     {
       "question": "加班费怎么算",
       "baseline_rank": null,
       "hybrid_rank": 1,
-      "latency_ms": 162
+      "latency_ms": 145
     },
     {
       "question": "试用期被辞退有补偿吗",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 175
+      "latency_ms": 200
     },
     {
       "question": "离婚财产怎么分",
       "baseline_rank": 4,
       "hybrid_rank": 2,
-      "latency_ms": 160
+      "latency_ms": 206
     },
     {
       "question": "彩礼能退吗",
       "baseline_rank": null,
       "hybrid_rank": 2,
-      "latency_ms": 273
+      "latency_ms": 245
     },
     {
       "question": "体检套餐怎么选",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 186
+      "latency_ms": 201
     },
     {
       "question": "保健品要不要买",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 300
+      "latency_ms": 187
     },
     {
       "question": "熬夜有什么危害",
       "baseline_rank": 2,
       "hybrid_rank": 2,
-      "latency_ms": 220
+      "latency_ms": 249
     },
     {
       "question": "久坐怎么缓解",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 189
+      "latency_ms": 226
     },
     {
       "question": "喝酒多少算过量",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 165
+      "latency_ms": 215
     },
     {
       "question": "抽烟怎么戒",
       "baseline_rank": 4,
       "hybrid_rank": 1,
-      "latency_ms": 194
+      "latency_ms": 241
     },
     {
       "question": "食用油怎么选",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 167
+      "latency_ms": 236
     },
     {
       "question": "紧急联系人应该填谁",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 175
+      "latency_ms": 194
     },
     {
       "question": "骑电动车要戴什么",
       "baseline_rank": 4,
       "hybrid_rank": 1,
-      "latency_ms": 191
+      "latency_ms": 155
     },
     {
       "question": "家里要不要装烟雾报警器",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 127
+      "latency_ms": 173
     },
     {
       "question": "野生蘑菇能不能吃",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 214
+      "latency_ms": 190
     },
     {
       "question": "电动自行车能在家里充电吗",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 184
+      "latency_ms": 228
     },
     {
       "question": "家里有小孩窗户要装什么",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 166
+      "latency_ms": 195
     },
     {
       "question": "老人怎么预防跌倒",
       "baseline_rank": null,
       "hybrid_rank": 1,
-      "latency_ms": 167
+      "latency_ms": 194
     },
     {
       "question": "乙肝疫苗要不要补打",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 215
+      "latency_ms": 189
     },
     {
       "question": "被铁钉扎了要打什么针",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 143
+      "latency_ms": 215
     },
     {
       "question": "HPV 疫苗什么时候打最好",
       "baseline_rank": null,
       "hybrid_rank": 1,
-      "latency_ms": 164
+      "latency_ms": 187
     },
     {
       "question": "乳腺癌筛查多久做一次",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 180
+      "latency_ms": 231
     },
     {
       "question": "宫颈癌筛查先做什么",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 210
+      "latency_ms": 176
     },
     {
       "question": "肠癌筛查从多少岁开始",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 218
+      "latency_ms": 207
     },
     {
       "question": "流感疫苗每年都要打吗",
       "baseline_rank": 3,
       "hybrid_rank": 1,
-      "latency_ms": 160
+      "latency_ms": 182
     },
     {
       "question": "带状疱疹疫苗几岁打",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 147
+      "latency_ms": 169
     },
     {
       "question": "幽门螺杆菌阳性怎么办",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 146
+      "latency_ms": 214
     },
     {
       "question": "重度吸烟者做什么检查",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 298
+      "latency_ms": 170
     },
     {
       "question": "心情抑郁打什么电话",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 213
+      "latency_ms": 194
     },
     {
       "question": "尿里有血要不要去医院",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 164
+      "latency_ms": 178
     },
     {
       "question": "骨密度检查什么时候做",
       "baseline_rank": null,
       "hybrid_rank": 1,
-      "latency_ms": 193
+      "latency_ms": 203
     },
     {
       "question": "冰面多厚才能上去",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 226
+      "latency_ms": 219
     },
     {
       "question": "角磨机怎么用才安全",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 216
+      "latency_ms": 224
     },
     {
       "question": "丙肝能治好吗",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 196
+      "latency_ms": 182
     },
     {
       "question": "下地窖前要做什么",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 181
+      "latency_ms": 198
     },
     {
       "question": "胃癌筛查做什么检查",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 152
+      "latency_ms": 295
     },
     {
       "question": "泡发的木耳能过夜吗",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 139
+      "latency_ms": 155
     },
     {
       "question": "戒烟吃什么药",
       "baseline_rank": null,
       "hybrid_rank": 2,
-      "latency_ms": 170
+      "latency_ms": 181
     },
     {
       "question": "盐换成低钠盐有用吗",
       "baseline_rank": 2,
       "hybrid_rank": 1,
-      "latency_ms": 201
+      "latency_ms": 209
     },
     {
       "question": "每天走多少步合适",
       "baseline_rank": null,
       "hybrid_rank": 1,
-      "latency_ms": 175
+      "latency_ms": 182
     },
     {
       "question": "血脂多久查一次",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 177
+      "latency_ms": 176
     },
     {
       "question": "每天睡多久合适",
       "baseline_rank": 1,
       "hybrid_rank": 1,
-      "latency_ms": 215
+      "latency_ms": 206
     }
   ]
 }

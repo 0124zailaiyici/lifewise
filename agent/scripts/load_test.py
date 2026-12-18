@@ -17,7 +17,7 @@ import httpx
 BASE = "http://127.0.0.1:8080"
 MESSAGE = "冰箱里有什么？"
 PASSWORD = secrets.token_hex(8)
-RUN_TAG = f"{secrets.randbelow(90) + 10:02d}"
+RUN_TAG = f"{int(time.time()) % 10000:04d}"
 LEVELS = [5, 10, 20]
 REPORT_PATH = Path(__file__).resolve().parents[1] / "data" / "load_test_report.json"
 
@@ -31,8 +31,8 @@ def percentile(values: list[float], p: float) -> float | None:
 
 
 def ensure_token(level: int, index: int) -> str:
-    phone = f"139{level:02d}{RUN_TAG}{index:04d}"
-    username = f"压测{level}-{index}"
+    phone = f"139{level:02d}{RUN_TAG}{index:02d}"
+    username = f"压测{level}-{index}-{RUN_TAG}"
     with httpx.Client(base_url=BASE, timeout=20, trust_env=False) as client:
         client.post(
             "/api/users/register",

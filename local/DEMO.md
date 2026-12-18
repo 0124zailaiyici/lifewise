@@ -67,7 +67,7 @@ local\status.bat
 这份菜单均衡吗？
 ```
 
-预期：调用 `review_week_plan`，营养和预算两个审查器并行，主管汇总；当前默认菜单只报「预算用了 90% 以上」的低风险提示。
+预期：调用 `review_week_plan`，营养和预算两个审查器并行（规则 + LLM 双通道），主管汇总；会指出缺蛋白质的天数、重复搭配和预算接近上限。
 
 ### 4. HITL 保存
 
@@ -186,14 +186,14 @@ cd agent
 >
 > RAG 将 44 章 / 838 个生活知识切片写入 Chroma，采用向量 + BM25 + RRF 混合检索，Hit@1 从 33% 提升到 73%，Hit@5 从 90% 提升到 100%；rerank 经评测无稳定收益后关闭。
 >
-> 工具侧实现过敏原/厨具/预算硬约束、near-misses 反馈和 3 次自动重排；高风险保存动作接入 LangGraph interrupt 人工审批，计划表用唯一 plan_id 保证幂等，并用 Redis Stream 做保存事件消费。
+> 工具侧实现过敏原/厨具/预算硬约束、near-misses 反馈和 3 次自动重排；高风险保存动作接入 LangGraph interrupt 人工审批，计划表用唯一 plan_id 保证幂等，并用 Redis Stream 做保存事件消费。菜单审查用规则 + LLM 双通道并行，规则兜底、LLM 补充覆盖。
 >
 > 建立 10 条 Agent 行为评测（工具、RAG、记忆、HITL、注入、安全），当前 10/10；接入 token/延迟/工具级审计和 MCP server。
 
 ## 边界与后续
 
 - 本地用 H2 + SQLite + Chroma，未上云；生产需换 MySQL/Postgres + pgvector。
-- 多 Agent 的专家目前是规则审查器，不是两个独立 LLM Agent。
+- 多 Agent 采用规则 + LLM 双通道：规则保证确定性，LLM 补充规则没覆盖的问题；LLM 超时或失败时自动退回规则结果。
 - 没有接 Langfuse，使用自建 trace。
 - Redis Stream 目前用于计划保存事件，提醒推送/长任务队列还没接。
 - 主聊天页默认走 Agent；每个本地会话通过 `agent_thread_<id>` 映射到服务端 conversation，刷新后继续同一段上下文。Agent 不可用时回退本地模型。

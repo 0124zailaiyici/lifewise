@@ -219,7 +219,7 @@ def build_tools(user_id: int, profile: dict | None = None):
         return _json(result)
 
     @tool
-    def review_week_plan(plan_id: str) -> str:
+    async def review_week_plan(plan_id: str) -> str:
         """让营养和预算两个审查器并行检查一份周菜单，再由主管汇总。
 
         用户问"这份菜单均衡吗 / 合理吗 / 有没有问题"时用这个工具；
@@ -234,7 +234,7 @@ def build_tools(user_id: int, profile: dict | None = None):
                 }
             )
         plan, _ = found
-        return _json(review_plan(plan))
+        return _json(await review_plan(plan))
 
     @tool
     def save_week_plan(plan_id: str) -> str:

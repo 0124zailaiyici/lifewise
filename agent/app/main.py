@@ -127,6 +127,9 @@ async def stream_graph(graph, graph_input, config, run_id: str, started: float):
                 },
             )
         elif kind == "on_chat_model_stream":
+            # 工具内部也会调用 LLM（如营养/预算审查器），它们的 token 不能混进主回答
+            if (event.get("metadata") or {}).get("langgraph_node") != "agent":
+                continue
             chunk = event.get("data", {}).get("chunk")
             text = getattr(chunk, "content", "")
             if isinstance(text, list):

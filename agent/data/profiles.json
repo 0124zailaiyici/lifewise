@@ -1,0 +1,42 @@
+{
+  "1": {
+    "allergies": [
+      "花生"
+    ],
+    "dislikes": [],
+    "budget": 50,
+    "equipment": [
+      "电饭煲"
+    ],
+    "family_size": 2,
+    "city": "杭州"
+  },
+  "66": {
+    "allergies": [
+      "花生"
+    ],
+    "dislikes": [
+      "花生"
+    ],
+    "budget": 60,
+    "equipment": [
+      "炒锅"
+    ],
+    "family_size": 2,
+    "city": ""
+  },
+  "65": {
+    "allergies": [
+      "花生"
+    ],
+    "dislikes": [
+      "花生"
+    ],
+    "budget": 60,
+    "equipment": [
+      "炒锅"
+    ],
+    "family_size": 2,
+    "city": ""
+  }
+}

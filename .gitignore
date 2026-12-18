@@ -1,0 +1,134 @@
+# Java
+*.class
+*.jar
+!frontend/android/gradle/wrapper/gradle-wrapper.jar
+*.war
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+dist/
+.frontend.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project
+backend/data/
+backend.log
+frontend.log
+frontend-dev.err
+*.zip
+
+# Env
+.env
+.env.*
+!.env.example
+*.local
+
+# Build artifacts
+.gradle-home/
+release/
+*.apk
+backend/target/
+backend/data/
+*.bak
+
+# Logs
+*.log
+backend-err.log
+
+# Generated/script files
+*.py
+*.json
+!frontend/capacitor.config.json
+!package.json
+!pom.xml
+# 内置知识库是随 App 分发的数据，必须进仓库
+!frontend/public/kb/*.json
+
+# Uploads
+backend/uploads/
+
+# Temp
+.cache/
+.vite/
+frontend/vite-out.txt
+frontend/vite-err.txt
+
+# Dev workflow
+.codex/
+fix_*.py
+start*.bat
+stop.bat
+check.bat
+vite-start.log
+vite.err
+debug_segment.txt
+vite-start*.log
+frontend/public/fav-design.html
+
+# Scratch files
+_check_script.js
+
+# Local config with secrets
+application-local.yml
+backend/src/main/resources/application-local.yml
+
+# Local startup script with secrets
+start-local.ps1
+
+# H2 database
+backend/data/
+
+# ---------------------------------------------------------------------------
+# Repo hygiene (2026-10-15): keep build outputs, runtime data and local scratch
+# out of git. Every path below is regenerated or is private per-user data.
+# ---------------------------------------------------------------------------
+
+# Deploy build outputs: .github/workflows/deploy.yml downloads fresh artifacts
+# into deploy/ on every push, so committed copies only go stale.
+deploy/assets/
+deploy/frontend/
+deploy/index.html
+
+# Generated QC / contact-sheet images (regenerable, see docs/image-generation-notes.md)
+docs/generated-images/
+docs/food-image-*.jpg
+
+# Runtime data and user uploads (private per user)
+data/
+backend/uploads/
+
+# Local scratch / debug output
+tmp/
+_debug*.txt
+_debug_out.txt
+maven_output.txt
+gen_mood.js
+frontend/vite-*.txt
+frontend/dev-frontend.*
+start_backend.bat
+local/logs/
+backend/data/
+backend/exports/
+
+# Agent service source: the blanket *.py / *.json rules above must not hide it
+!agent/**/*.py
+!agent/**/*.json
+!local/*.bat
+.venv/
+agent/.venv/
+
+# Agent seed data (required at runtime); SQLite/Chroma remain ignored by agent/.gitignore
+!agent/data/
+!agent/data/*.json

@@ -1,0 +1,11 @@
+{
+  "1": [
+    {"name": "鸡蛋", "quantity": 6, "unit": "个"},
+    {"name": "西红柿", "quantity": 3, "unit": "个"},
+    {"name": "面条", "quantity": 500, "unit": "g"},
+    {"name": "食用油", "quantity": 500, "unit": "ml"},
+    {"name": "盐", "quantity": 200, "unit": "g"},
+    {"name": "青菜", "quantity": 300, "unit": "g"},
+    {"name": "大蒜", "quantity": 5, "unit": "瓣"}
+  ]
+}

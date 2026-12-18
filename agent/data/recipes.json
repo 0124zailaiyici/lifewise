@@ -1,0 +1,655 @@
+[
+  {
+    "name": "西红柿炒鸡蛋",
+    "servings": 2,
+    "time_min": 15,
+    "equipment": [
+      "炒锅"
+    ],
+    "tags": [
+      "快手",
+      "家常",
+      "下饭"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "西红柿",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "西红柿切块，鸡蛋打散加少许盐",
+      "热锅倒油，炒蛋至凝固盛出",
+      "炒西红柿出汁，倒回鸡蛋翻匀"
+    ],
+    "role": "main"
+  },
+  {
+    "name": "鸡蛋面",
+    "servings": 2,
+    "time_min": 15,
+    "equipment": [
+      "汤锅"
+    ],
+    "tags": [
+      "快手",
+      "主食",
+      "清淡"
+    ],
+    "ingredients": [
+      {
+        "name": "面条",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "青菜",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "quantity": 5,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "水开下面条煮 3 分钟",
+      "另起锅煎蛋，加水烧开",
+      "放入青菜和面条，加盐调味"
+    ],
+    "role": "staple"
+  },
+  {
+    "name": "西红柿鸡蛋汤",
+    "servings": 2,
+    "time_min": 15,
+    "equipment": [
+      "汤锅"
+    ],
+    "tags": [
+      "快手",
+      "汤",
+      "清淡"
+    ],
+    "ingredients": [
+      {
+        "name": "西红柿",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "盐",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "quantity": 5,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "西红柿切块炒软",
+      "加水烧开",
+      "淋入蛋液，加盐出锅"
+    ],
+    "role": "soup"
+  },
+  {
+    "name": "青椒土豆丝",
+    "servings": 2,
+    "time_min": 20,
+    "equipment": [
+      "炒锅"
+    ],
+    "tags": [
+      "家常",
+      "下饭",
+      "素菜"
+    ],
+    "ingredients": [
+      {
+        "name": "土豆",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "青椒",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "大蒜",
+        "quantity": 2,
+        "unit": "瓣"
+      },
+      {
+        "name": "食用油",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "土豆切丝泡水去淀粉",
+      "热油爆香蒜末",
+      "下土豆丝和青椒大火快炒，加盐"
+    ],
+    "role": "veg"
+  },
+  {
+    "name": "蒜蓉青菜",
+    "servings": 2,
+    "time_min": 10,
+    "equipment": [
+      "炒锅"
+    ],
+    "tags": [
+      "快手",
+      "素菜",
+      "清淡"
+    ],
+    "ingredients": [
+      {
+        "name": "青菜",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "大蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "食用油",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "青菜洗净沥干",
+      "热油爆香蒜末",
+      "下青菜大火翻炒，加盐出锅"
+    ],
+    "role": "veg"
+  },
+  {
+    "name": "蛋炒饭",
+    "servings": 2,
+    "time_min": 15,
+    "equipment": [
+      "炒锅"
+    ],
+    "tags": [
+      "快手",
+      "主食",
+      "剩饭利用"
+    ],
+    "ingredients": [
+      {
+        "name": "大米",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "胡萝卜",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "胡萝卜切小丁",
+      "炒散鸡蛋盛出",
+      "下米饭和胡萝卜炒散，倒回鸡蛋加盐"
+    ],
+    "role": "staple"
+  },
+  {
+    "name": "凉拌黄瓜",
+    "servings": 2,
+    "time_min": 10,
+    "equipment": [
+      "刀具",
+      "碗"
+    ],
+    "tags": [
+      "快手",
+      "凉菜",
+      "清淡"
+    ],
+    "ingredients": [
+      {
+        "name": "黄瓜",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "大蒜",
+        "quantity": 2,
+        "unit": "瓣"
+      },
+      {
+        "name": "盐",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "黄瓜拍裂切段",
+      "蒜切末",
+      "加盐拌匀，静置 5 分钟"
+    ],
+    "role": "veg"
+  },
+  {
+    "name": "宫保鸡丁",
+    "servings": 2,
+    "time_min": 25,
+    "equipment": [
+      "炒锅"
+    ],
+    "tags": [
+      "家常",
+      "下饭",
+      "含花生"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "花生米",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "青椒",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "鸡胸肉切丁",
+      "热油滑炒鸡丁至变色",
+      "下青椒和花生米翻炒，加盐"
+    ],
+    "role": "main"
+  },
+  {
+    "name": "土豆炖牛肉",
+    "servings": 2,
+    "time_min": 60,
+    "equipment": [
+      "炖锅"
+    ],
+    "tags": [
+      "炖菜",
+      "下饭",
+      "周末"
+    ],
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "土豆",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "胡萝卜",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "牛肉切块焯水",
+      "炒香后加水炖 40 分钟",
+      "下土豆胡萝卜再炖 15 分钟，加盐"
+    ],
+    "role": "main"
+  },
+  {
+    "name": "白粥",
+    "servings": 2,
+    "time_min": 40,
+    "equipment": [
+      "电饭煲"
+    ],
+    "tags": [
+      "主食",
+      "清淡",
+      "养胃"
+    ],
+    "ingredients": [
+      {
+        "name": "大米",
+        "quantity": 100,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "大米淘洗",
+      "加 8 倍水",
+      "电饭煲煮粥模式 40 分钟"
+    ],
+    "role": "staple"
+  },
+  {
+    "name": "电饭煲蒸蛋",
+    "servings": 2,
+    "time_min": 20,
+    "equipment": [
+      "电饭煲"
+    ],
+    "tags": [
+      "快手",
+      "清淡",
+      "早餐",
+      "蛋白质"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "水",
+        "quantity": 300,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "鸡蛋打散，加温水和盐搅匀",
+      "过筛去泡沫，盖上盘子",
+      "电饭煲加水，蒸 15 分钟"
+    ],
+    "role": "main"
+  },
+  {
+    "name": "电饭煲土豆焖饭",
+    "servings": 2,
+    "time_min": 35,
+    "equipment": [
+      "电饭煲"
+    ],
+    "tags": [
+      "主食",
+      "一锅出",
+      "家常"
+    ],
+    "ingredients": [
+      {
+        "name": "大米",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "土豆",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "胡萝卜",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "大米淘洗，土豆胡萝卜切丁",
+      "全部放进电饭煲，加正常煮饭水量",
+      "按煮饭键，跳闸后焖 10 分钟"
+    ],
+    "role": "staple"
+  },
+  {
+    "name": "电饭煲煮面",
+    "servings": 2,
+    "time_min": 20,
+    "equipment": [
+      "电饭煲"
+    ],
+    "tags": [
+      "快手",
+      "主食",
+      "清淡"
+    ],
+    "ingredients": [
+      {
+        "name": "面条",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "青菜",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "quantity": 5,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "电饭煲加水烧开",
+      "下面条煮 4 分钟",
+      "加青菜和蛋液，再煮 2 分钟，加盐"
+    ],
+    "role": "staple"
+  },
+  {
+    "name": "电饭煲蒸红薯",
+    "servings": 2,
+    "time_min": 30,
+    "equipment": [
+      "电饭煲"
+    ],
+    "tags": [
+      "早餐",
+      "粗粮",
+      "零技巧"
+    ],
+    "ingredients": [
+      {
+        "name": "红薯",
+        "quantity": 2,
+        "unit": "个"
+      }
+    ],
+    "steps": [
+      "红薯洗净，不用去皮",
+      "电饭煲蒸架加水",
+      "蒸 25 分钟，筷子能插透即可"
+    ],
+    "role": "staple"
+  },
+  {
+    "name": "清炒西兰花",
+    "role": "veg",
+    "servings": 2,
+    "time_min": 10,
+    "equipment": [
+      "炒锅"
+    ],
+    "tags": [
+      "快手",
+      "素菜",
+      "清淡"
+    ],
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "大蒜",
+        "quantity": 2,
+        "unit": "瓣"
+      },
+      {
+        "name": "食用油",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "西兰花切小朵，焯水 1 分钟",
+      "热油爆香蒜末",
+      "下西兰花大火翻炒，加盐出锅"
+    ]
+  },
+  {
+    "name": "手撕包菜",
+    "role": "veg",
+    "servings": 2,
+    "time_min": 10,
+    "equipment": [
+      "炒锅"
+    ],
+    "tags": [
+      "快手",
+      "素菜",
+      "下饭"
+    ],
+    "ingredients": [
+      {
+        "name": "包菜",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "大蒜",
+        "quantity": 2,
+        "unit": "瓣"
+      },
+      {
+        "name": "食用油",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "盐",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "包菜手撕成片，洗净沥干",
+      "热油爆香蒜末",
+      "下包菜大火快炒，加盐出锅"
+    ]
+  }
+]

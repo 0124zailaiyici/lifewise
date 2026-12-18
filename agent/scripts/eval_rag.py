@@ -3,6 +3,7 @@
 用法：python scripts/eval_rag.py
 """
 
+import json
 import math
 import sys
 import time
@@ -46,6 +47,36 @@ CASES = [
     ("抽烟怎么戒", ["戒烟"]),
     ("食用油怎么选", ["食用油"]),
     ("紧急联系人应该填谁", ["紧急联系人"]),
+    ("骑电动车要戴什么", ["头盔"]),
+    ("家里要不要装烟雾报警器", ["烟雾报警器"]),
+    ("野生蘑菇能不能吃", ["野生蘑菇"]),
+    ("电动自行车能在家里充电吗", ["电动自行车"]),
+    ("家里有小孩窗户要装什么", ["限位器"]),
+    ("老人怎么预防跌倒", ["平衡"]),
+    ("乙肝疫苗要不要补打", ["乙肝"]),
+    ("被铁钉扎了要打什么针", ["破伤风"]),
+    ("HPV 疫苗什么时候打最好", ["HPV"]),
+    ("乳腺癌筛查多久做一次", ["乳腺癌"]),
+    ("宫颈癌筛查先做什么", ["宫颈癌"]),
+    ("肠癌筛查从多少岁开始", ["结直肠癌"]),
+    ("流感疫苗每年都要打吗", ["流感疫苗"]),
+    ("带状疱疹疫苗几岁打", ["带状疱疹"]),
+    ("幽门螺杆菌阳性怎么办", ["幽门螺杆菌"]),
+    ("重度吸烟者做什么检查", ["低剂量"]),
+    ("心情抑郁打什么电话", ["12356"]),
+    ("尿里有血要不要去医院", ["肉眼"]),
+    ("骨密度检查什么时候做", ["骨密度"]),
+    ("冰面多厚才能上去", ["冰面"]),
+    ("角磨机怎么用才安全", ["角磨机"]),
+    ("丙肝能治好吗", ["丙肝"]),
+    ("下地窖前要做什么", ["有限空间"]),
+    ("胃癌筛查做什么检查", ["胃镜"]),
+    ("泡发的木耳能过夜吗", ["木耳"]),
+    ("戒烟吃什么药", ["伐尼克兰"]),
+    ("盐换成低钠盐有用吗", ["低钠盐"]),
+    ("每天走多少步合适", ["7000"]),
+    ("血脂多久查一次", ["血脂"]),
+    ("每天睡多久合适", ["每晚睡"]),
 ]
 
 
@@ -110,6 +141,7 @@ def main():
     baseline_ranks = []
     hybrid_ranks = []
     hybrid_latency = []
+    details = []
 
     print(f"{'问题':<24} {'基线':>6} {'混合':>6}")
     print("-" * 48)
@@ -130,6 +162,14 @@ def main():
 
         baseline_ranks.append(base_rank)
         hybrid_ranks.append(hybrid_rank)
+        details.append(
+            {
+                "question": question,
+                "baseline_rank": base_rank,
+                "hybrid_rank": hybrid_rank,
+                "latency_ms": round(hybrid_latency[-1]),
+            }
+        )
         print(f"{question:<24} {str(base_rank or '-'):>6} {str(hybrid_rank or '-'):>6}")
 
     count = len(baseline_ranks)
@@ -149,6 +189,26 @@ def main():
     print(f"混合 Hit@5     : {hit(hybrid_ranks, 5):.0%}")
     print(f"混合 MRR       : {mrr(hybrid_ranks):.3f}")
     print(f"混合平均延迟   : {sum(hybrid_latency) / len(hybrid_latency):.0f} ms")
+
+    report = {
+        "cases": count,
+        "baseline": {
+            "hit1": round(hit(baseline_ranks, 1), 3),
+            "hit5": round(hit(baseline_ranks, 5), 3),
+            "mrr": round(mrr(baseline_ranks), 3),
+        },
+        "hybrid": {
+            "hit1": round(hit(hybrid_ranks, 1), 3),
+            "hit5": round(hit(hybrid_ranks, 5), 3),
+            "mrr": round(mrr(hybrid_ranks), 3),
+            "avg_latency_ms": round(sum(hybrid_latency) / len(hybrid_latency)),
+        },
+        "details": details,
+    }
+    report_path = "data/eval_rag_report.json"
+    with open(report_path, "w", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
+    print("report:", report_path)
 
 
 if __name__ == "__main__":

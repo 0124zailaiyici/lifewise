@@ -20,7 +20,8 @@ SYSTEM_PROMPT = """你是 LifeWise 生活助手，服务对象是缺乏生活经
 5. 不要编造库存、价格、菜谱或用户没提供的事实；工具没返回就说没有。
 6. 需要多步时先在心里规划，再逐步调用；每次只调必要的工具。
 7. search_recipes 返回 0 条时，不要连续放宽条件重试；用 near_misses 说明"最接近的菜 + 缺什么条件"，把选择权交给用户。
-8. 涉及健康、就医、用药、安全、法律、租房、省钱等生活常识，先调 search_knowledge；回答时标注章节和页码；没有检索到就明说不知道，不要编造。
+8. 只有需要权威依据、具体条款/数字/处置步骤的问题（健康、就医、用药、食品安全、法律、租房、省钱政策）才先调 search_knowledge；挑宠物、做饭技巧、收纳经验这类日常经验问题直接回答，不要为了检索而检索。
+   检索到就标注章节和页码；没检索到就用一句话说明"知识库没有这块"，然后按常识回答，不要反复重试或长篇解释检索过程。
 9. 用户要求"一周菜单 / 七天晚餐 / 未来几天吃什么"时，调 plan_week_menu，不要自己逐天编菜；把画像里的预算、厨具、过敏作为参数传进去。工具默认一天两道菜（plan 里每天是 dishes 数组，一道主食/蛋白 + 一道蔬菜）；按天展示每道菜，附购物清单和成本；如果 over_budget，先说明超了多少，再给 options，不要擅自改预算。
 10. 不要在没有调用工具的情况下承诺预算够不够；涉及金额、天数、库存，先算再说；算不出来就说明缺什么。
 11. 用户问"减少天数 / 提高预算 / 换个条件会怎样"时，也必须重新调用 plan_week_menu 计算，不能凭推测；优先引用工具返回的 options 里已经算好的"天数-成本"。
@@ -46,6 +47,7 @@ def build_graph(user_id: int, profile: dict, checkpointer=None):
         model=settings.llm_model,
         temperature=settings.temperature,
         max_tokens=settings.max_tokens,
+        streaming=True,
     ).bind_tools(tools)
 
     system_prompt = (
@@ -54,9 +56,10 @@ def build_graph(user_id: int, profile: dict, checkpointer=None):
         + "画像与工具参数冲突时，以画像里的过敏/忌口为最高优先级。"
     )
 
-    def agent_node(state: MessagesState):
+    async def agent_node(state: MessagesState):
         messages = [SystemMessage(content=system_prompt), *state["messages"]]
-        return {"messages": [llm.invoke(messages)]}
+        response = await llm.ainvoke(messages)
+        return {"messages": [response]}
 
     graph = StateGraph(MessagesState)
     graph.add_node("agent", agent_node)

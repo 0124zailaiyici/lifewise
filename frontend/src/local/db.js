@@ -102,9 +102,10 @@ export function deleteConversation(id) {
   return true
 }
 
-export function addMessage(conversationId, role, content, imageUrl = '') {
+export function addMessage(conversationId, role, content, imageUrl = '', extra = {}) {
   const messages = read(KEYS.messages, [])
   const item = {
+    ...extra,
     id: nextId('msg'),
     conversationId,
     role,

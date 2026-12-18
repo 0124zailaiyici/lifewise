@@ -11,39 +11,19 @@
         </div>
       </div>
       <div class="header-right">
-        <button
-          type="button"
-          class="header-btn agent-toggle"
-          :class="{ active: agentMode }"
-          @click="toggleAgentMode"
-        >
-          {{ agentMode ? 'Agent 开' : '普通模式' }}
-        </button>
-        <template v-if="!agentMode">
-          <button class="header-btn" type="button" aria-label="导出对话" @click="toggleExportMenu" title="导出对话">⋯</button>
-          <div v-if="showExportMenu" class="export-menu" @mouseleave="showExportMenu = false">
-            <button type="button" class="export-item" @click="exportConversation(); showExportMenu = false">📄 导出文本</button>
-            <button type="button" class="export-item" @click="exportConversationAsImage(); showExportMenu = false">🖼️ 导出图片</button>
-            <button type="button" class="export-item" @click="exportConversationAsPdf(); showExportMenu = false">📑 导出PDF</button>
-          </div>
-        </template>
+        <button class="header-btn" type="button" aria-label="导出对话" @click="toggleExportMenu" title="导出对话">⋯</button>
+        <div v-if="showExportMenu" class="export-menu" @mouseleave="showExportMenu = false">
+          <button type="button" class="export-item" @click="exportConversation(); showExportMenu = false">📄 导出文本</button>
+          <button type="button" class="export-item" @click="exportConversationAsImage(); showExportMenu = false">🖼️ 导出图片</button>
+          <button type="button" class="export-item" @click="exportConversationAsPdf(); showExportMenu = false">📑 导出PDF</button>
+        </div>
       </div>
     </header>
 
     <!-- 消息区 -->
     <div class="messages" ref="msgBox">
       <!-- 欢迎 -->
-      <div v-if="agentMode && messages.length === 0 && !loading" class="welcome">
-        <div class="welcome-icon">✦</div>
-        <div class="welcome-text">Agent 模式：可以查冰箱、排一周菜单、引用生活知识库</div>
-        <div class="welcome-prompts">
-          <button class="wp-chip" @click="fillPrompt('冰箱里有鸡蛋和西红柿，能做什么？')">冰箱能做什么</button>
-          <button class="wp-chip" @click="fillPrompt('帮我规划七天晚餐，预算 60，不要花生')">排一周菜单</button>
-          <button class="wp-chip" @click="fillPrompt('系安全带真的能降低死亡风险吗？')">查生活常识</button>
-        </div>
-      </div>
-
-      <div v-if="!agentMode && messages.length === 0 && !loading" class="welcome">
+      <div v-if="messages.length === 0 && !loading" class="welcome">
         <div class="welcome-icon">⌂</div>
         <div class="welcome-text">问我关于 {{ currentLabel }} 的问题吧</div>
         <div v-if="welcomePrompts.length" class="welcome-prompts">
@@ -132,7 +112,7 @@
             </div>
 
             <!-- 消息操作按钮 -->
-            <div v-if="!msg._typing && !msg._retry && !msg._agent" class="card-actions">
+            <div v-if="!msg._typing && !msg._retry" class="card-actions">
               <button @click="copyMsg(i)">📋 复制</button>
               <button @click="shareMsg(i)">📤 分享</button>
               <button @click="addMsgToKnowledge(i)" :disabled="msg._kbSaving">{{ msg._kbSaving ? '入库中…' : msg._kbSaved ? '✅ 已入库' : '📚 入库' }}</button>
@@ -241,12 +221,12 @@
 
     <footer class="composer-wrap">
       <div v-if="promptPrefilled && inputText.trim() && !loading" class="prefill-hint">已填入示例问题，确认后发送</div>
-      <div v-if="!agentMode" class="cost-hint" :class="costHint.type">
+      <div class="cost-hint" :class="costHint.type">
         <span class="ch-main">{{ costHint.text }}</span>
         <span class="ch-sub">{{ costHint.sub }}</span>
       </div>
       <div class="composer">
-        <button v-if="!agentMode" class="composer-btn upload-btn" type="button" aria-label="上传图片" @click="triggerUpload">＋</button>
+        <button class="composer-btn upload-btn" type="button" aria-label="上传图片" @click="triggerUpload">＋</button>
         <button class="composer-btn mic-btn" type="button" :aria-label="isListening ? '停止语音输入' : '开始语音输入'" :class="{ listening: isListening }" @click="startVoice" :disabled="loading || isTranscribing">🎤</button>
         <textarea ref="inputRef" v-model="inputText" :placeholder="composerPlaceholder" rows="1" @keydown.enter.exact.prevent="send()" :disabled="loading" @input="onUserInput"></textarea>
         <button class="composer-btn send-btn" type="button" aria-label="发送消息" :disabled="loading || !inputText.trim() && !pendingFile" @click="send()">➜</button>
@@ -255,10 +235,11 @@
   </div>
 </template>
 <script setup>
-import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getConversation, sendChat, addFavorite, removeFavorite, uploadImage, updateFavoriteCategory, lookupFoodImage, generateFoodImage, getFoodImageStatus, saveFoodImageCache, addKnowledge, getAiConfigStatus, loadLocalAiConfig, previewAiEndpoints, renameConversation } from '../api'
 import { ensureServerToken, getServerToken, resumeAgent, streamAgentChat } from '../api/agent'
+import { addMessage, createConversation } from '../local/db'
 import { resolveAssetUrl } from '../config'
 import { normalizeStructuredData, parseStructuredJson, structuredFallbackText, structuredText } from '../local/structuredData.js'
 import { buildNativeSpeechOptions } from '../local/speechConfig.js'
@@ -358,33 +339,12 @@ const isWritingScene = computed(() => {
   const scene = localStorage.getItem('currentScene')
   return scene === 'writing'
 })
-const agentMode = ref(localStorage.getItem('chat_mode') === 'agent')
 const agentConversationId = ref(null)
 const agentPendingApproval = ref(null)
-const currentScene = computed(() => localStorage.getItem('currentScene') || 'other')
 
-const composerPlaceholder = computed(() => {
-  if (agentMode.value) {
-    return isWritingScene.value ? '告诉 Agent 你想写什么…' : '问 Agent：冰箱、菜谱、一周菜单…'
-  }
-  return isWritingScene.value ? '告诉我你想写什么，或粘贴原始内容…' : '继续提问，或添加一张图片…'
-})
+const composerPlaceholder = computed(() => isWritingScene.value ? '告诉我你想写什么，或粘贴原始内容…' : '继续提问，或添加一张图片…')
 
 const currentLabel = computed(() => localStorage.getItem('sceneLabel') || '生活常识')
-
-function toggleAgentMode() {
-  agentMode.value = !agentMode.value
-  showExportMenu.value = false
-  localStorage.setItem('chat_mode', agentMode.value ? 'agent' : 'local')
-}
-
-watch(agentMode, async (isAgent) => {
-  await nextTick()
-  msgBox.value?.removeEventListener('click', handleFollowUpClick)
-  if (!isAgent) {
-    msgBox.value?.addEventListener('click', handleFollowUpClick)
-  }
-})
 const welcomePools = {
   cooking: [
     '今晚吃什么比较简单？', '红烧排骨怎么做？', '冰箱剩菜怎么搭配？',
@@ -573,7 +533,13 @@ async function loadConversation(id) {
     }
     messages.value = (data?.messages || []).map((m, i) => ({
       _id: m.id || 'msg-' + i, role: m.role, content: m.content || '', imageUrl: m.imageUrl || '',
-      _typing: false, _displayHtml: '', _faved: m.faved || false
+      _typing: false,
+      _displayHtml: m.agent ? renderAgentHtml(m.content) : '',
+      _faved: m.faved || false,
+      _agent: !!m.agent,
+      _trace: m.trace || [],
+      _usage: m.usage || null,
+      _convId: id
     }))
     hydrateFoodImagesForLoadedMessages()
     await nextTick(); scrollBottom()
@@ -582,7 +548,12 @@ async function loadConversation(id) {
 }
 
 async function send(retryMessage = null) {
-  if (agentMode.value) return sendAgent(retryMessage)
+  if (retryMessage?._retry?.agent) return sendAgent(retryMessage)
+  if (pendingFile.value) return sendLocal(retryMessage)
+  return sendAgent(retryMessage)
+}
+
+async function sendLocal(retryMessage = null) {
   if (loading.value) return
   const msg = retryMessage?._retry?.message || inputText.value.trim()
   if (!msg && !pendingFile.value) return
@@ -746,8 +717,10 @@ function handleAgentEvent(target, event, data) {
   if (event === 'meta') {
     if (data?.conversation_id) {
       agentConversationId.value = data.conversation_id
-      const scene = localStorage.getItem('currentScene') || 'other'
-      sessionStorage.setItem('agent_conv_' + scene, String(data.conversation_id))
+      const convId = target._convId || currentConvId.value
+      if (convId) {
+        localStorage.setItem('agent_thread_' + convId, String(data.conversation_id))
+      }
     }
     return
   }
@@ -809,10 +782,23 @@ function handleAgentEvent(target, event, data) {
   }
 }
 
+function persistAgentMessage(target) {
+  if (!target || target._saved || !target._convId || !String(target.content || '').trim()) return
+  const saved = addMessage(
+    target._convId,
+    'assistant',
+    target.content,
+    '',
+    { agent: true, usage: target._usage || null, trace: target._trace || [] }
+  )
+  target._id = saved.id
+  target._saved = true
+}
+
 async function sendAgent(retryMessage = null) {
   if (loading.value) return
-  if (pendingFile.value && !retryMessage) {
-    ElMessage.info('Agent 模式暂不支持图片，先切回普通模式')
+  if (agentPendingApproval.value) {
+    ElMessage.info('先确认或取消上面的保存操作')
     return
   }
 
@@ -821,9 +807,22 @@ async function sendAgent(retryMessage = null) {
   const scene = retryMessage?._retry?.scene || tempScene.value || localStorage.getItem('currentScene') || 'other'
   tempScene.value = ''
 
+  let convId = currentConvId.value
+  if (!convId) {
+    const conv = createConversation(msg.slice(0, 50), scene)
+    convId = conv.id
+    currentConvId.value = convId
+    rememberActiveConversation(convId, scene)
+    anchorConversationRoute(convId)
+  }
+  const threadKey = 'agent_thread_' + convId
+  const savedThread = Number(localStorage.getItem(threadKey) || 0)
+  agentConversationId.value = savedThread || null
+
   if (!retryMessage) {
+    const savedUser = addMessage(convId, 'user', msg, '')
     messages.value.push({
-      _id: 'user-' + Date.now(),
+      _id: savedUser.id,
       role: 'user',
       content: msg,
       imageUrl: '',
@@ -849,6 +848,7 @@ async function sendAgent(retryMessage = null) {
     target._trace = []
     target._retry = null
     target._agent = true
+    target._saved = false
   } else {
     target = {
       _id: 'agent-ai-' + Date.now(),
@@ -862,8 +862,11 @@ async function sendAgent(retryMessage = null) {
       _trace: []
     }
     messages.value.push(target)
+    // push 后取回响应式代理，否则流式更新不会触发渲染
+    target = messages.value[messages.value.length - 1]
   }
   target._lastMessage = msg
+  target._convId = convId
 
   try {
     let token = getServerToken()
@@ -876,6 +879,32 @@ async function sendAgent(retryMessage = null) {
       onEvent: ({ event, data }) => handleAgentEvent(target, event, data)
     })
   } catch (error) {
+    // Agent 不可用时退回本地模型，保持正常聊天可用
+    if (!target.content.trim()) {
+      try {
+        const res = await sendChat(msg, scene, convId, '', {
+          followUp: false,
+          persistUser: false,
+          onChunk(content) {
+            target.content = content
+            target._displayHtml = renderContent(content)
+            target._typing = true
+            scrollBottom()
+          }
+        })
+        target._agent = false
+        target._typing = false
+        target.content = res.data?.content || target.content
+        target._displayHtml = renderContent(target.content)
+        target._id = res.data?.id || target._id
+        target._source = res.data?.source || ''
+        target._saved = true
+        return
+      } catch (fallbackError) {
+        error = fallbackError
+      }
+    }
+
     target._typing = false
     const message = error?.message || '请求失败'
     target.content += `${target.content ? '\n\n' : ''}请求失败：${message}`
@@ -893,6 +922,9 @@ async function sendAgent(retryMessage = null) {
     loading.value = false
     currentTyping.value = false
     target._typing = false
+    if (!target._retry && agentPendingApproval.value?.message !== target) {
+      persistAgentMessage(target)
+    }
     scrollBottom()
   }
 }
@@ -906,6 +938,7 @@ async function decideAgentApproval(approved) {
   loading.value = true
   currentTyping.value = true
   target._typing = true
+  let failed = false
 
   try {
     let token = getServerToken()
@@ -918,6 +951,7 @@ async function decideAgentApproval(approved) {
       onEvent: ({ event, data }) => handleAgentEvent(target, event, data)
     })
   } catch (error) {
+    failed = true
     target._typing = false
     target.content += `${target.content ? '\n\n' : ''}审批后请求失败：${error?.message || '未知错误'}`
     target._displayHtml = renderAgentHtml(target.content)
@@ -925,6 +959,7 @@ async function decideAgentApproval(approved) {
     loading.value = false
     currentTyping.value = false
     target._typing = false
+    if (!failed) persistAgentMessage(target)
     scrollBottom()
   }
 }
@@ -2718,8 +2753,6 @@ function esc(s) { return structuredText(s).replace(/&/g,'&amp;').replace(/</g,'&
   display: grid; place-items: center; letter-spacing: 2px;
 }
 .header-btn:active { transform: scale(.94); }
-.agent-toggle { width: auto; min-width: 66px; padding: 0 10px; font-size: 12px; letter-spacing: 0; }
-.agent-toggle.active { background: #e8f3ee; border-color: #bfdccd; color: #2f6f5e; }
 .export-menu {
   position: absolute; top: 40px; right: 0; z-index: 100;
   background: var(--card-solid); border: 1px solid var(--line);

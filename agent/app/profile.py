@@ -4,6 +4,7 @@ from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PROFILE_PATH = DATA_DIR / "profiles.json"
+RUNTIME_PATH = DATA_DIR / "profiles.runtime.json"
 
 DEFAULT_PROFILE = {
     "allergies": [],
@@ -15,10 +16,15 @@ DEFAULT_PROFILE = {
 }
 
 
-def _read_all() -> dict:
-    if not PROFILE_PATH.exists():
+def _read_json(path: Path) -> dict:
+    if not path.exists():
         return {}
-    return json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _read_all() -> dict:
+    # 种子画像随仓库分发，运行时抽取的画像单独落盘，避免污染种子文件
+    return {**_read_json(PROFILE_PATH), **_read_json(RUNTIME_PATH)}
 
 
 def load_profile(user_id: int) -> dict:
@@ -31,14 +37,14 @@ def load_profile(user_id: int) -> dict:
 
 
 def save_profile(user_id: int, profile: dict) -> None:
-    data = _read_all()
+    data = _read_json(RUNTIME_PATH)
     data[str(user_id)] = profile
-    temp = PROFILE_PATH.with_suffix(".tmp")
+    temp = RUNTIME_PATH.with_suffix(".tmp")
     temp.write_text(
         json.dumps(data, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    temp.replace(PROFILE_PATH)
+    temp.replace(RUNTIME_PATH)
 
 
 def _split_items(text: str) -> list[str]:

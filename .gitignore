@@ -132,3 +132,5 @@ agent/.venv/
 # Agent seed data (required at runtime); SQLite/Chroma remain ignored by agent/.gitignore
 !agent/data/
 !agent/data/*.json
+# 运行时抽取的用户画像，不随仓库分发
+agent/data/profiles.runtime.json

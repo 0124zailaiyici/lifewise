@@ -3,6 +3,7 @@ uvicorn[standard]
 langgraph
 langchain-openai
 openai
+chromadb
 pydantic-settings
 python-dotenv
 httpx

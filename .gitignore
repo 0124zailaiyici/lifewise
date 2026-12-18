@@ -52,6 +52,7 @@ backend-err.log
 *.json
 !frontend/capacitor.config.json
 !package.json
+!frontend/package-lock.json
 !pom.xml
 # 内置知识库是随 App 分发的数据，必须进仓库
 !frontend/public/kb/*.json
